@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fin-markets-lab"
+version = "0.2.0"
+description = "Unified finance lab: API, models, backtests, and workflows"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "python-multipart>=0.0.9",
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "yfinance>=0.2.40",
+  "duckdb>=1.1.0",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "langgraph>=0.2.33",
+  # NEW for lab endpoints
+  "openai>=1.0.0",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.6",
+  "mypy>=1.9",
+]
+
+[tool.setuptools]
+# Treat the top-level "packages" directory as a namespace root so
+# imports like `from packages.finlab_core...` work.
+packages = { find = { where = ["."], include = ["packages*"], exclude = ["legacy*", "apps/web*", "fin_markets_lab.egg-info*"] } }

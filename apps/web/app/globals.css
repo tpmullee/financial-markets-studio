@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* =========================
+   THEME TOKENS (Light / Dark)
+   ========================= */
+:root {
+  /* Light */
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --panel-muted: #f3f4f6;
+  --border: rgba(0,0,0,0.08);
+  --text: #0f172a;          /* slate-900 */
+  --text-muted: #475569;    /* slate-600 */
+  --accent: #1e3a8a;        /* indigo-800 */
+  --accent-2: #0ea5e9;      /* cyan-500 */
+  --shadow: rgba(2, 6, 23, 0.10);
+}
+
+html[data-theme="dark"] {
+  /* Dark */
+  --bg: #0b1020;            /* deep navy */
+  --panel: #0f172a;         /* slate-900 */
+  --panel-muted: #0b1324;
+  --border: rgba(255,255,255,0.06);
+  --text: #e5e7eb;          /* zinc-200 */
+  --text-muted: #94a3b8;    /* slate-400 */
+  --accent: #0ea5e9;        /* cyan-500 */
+  --accent-2: #8ab4ff;      /* lighter for legibility */
+  --shadow: rgba(2, 6, 23, 0.35);
+}
+
+/* =========================
+   BASE
+   ========================= */
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+
+  /* Riviera Nights loaded via next/font/local in app/fonts.ts
+     and attached in layout.tsx as --font-brand */
+  font-family: var(--font-brand), ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+               "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Links */
+a { color: var(--accent-2); }
+a:hover { opacity: .9; }
+
+/* Headings (subtle Riviera polish) */
+h1, h2, h3 { letter-spacing: .2px; font-weight: 600; }
+h1 { font-size: 1.5rem; }
+
+/* Form controls inherit brand face */
+button, input, select, textarea { font: inherit; }
+
+/* Text selection */
+::selection { background: rgba(14,165,233,.25); color: inherit; }
+
+/* =========================
+   UTILITIES
+   ========================= */
+.bg-app      { background: var(--bg); }
+.text-app    { color: var(--text); }
+.text-muted  { color: var(--text-muted); }
+.border-subtle { border: 1px solid var(--border); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.03), 0 20px 60px var(--shadow);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+
+.link { color: var(--accent-2); text-decoration: underline; }
+
+/* Recharts container fix */
+.min-w-0 { min-width: 0; }
+
+/* Compact table helper */
+.table-compact th { font-weight: 600; color: var(--text-muted); }
+.table-compact td, .table-compact th { padding: .35rem .5rem; }

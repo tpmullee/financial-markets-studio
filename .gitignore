@@ -1,0 +1,8 @@
+data/market.duckdb
+.venv/
+node_modules/
+*.egg-info/
+__pycache__/
+apps/web/.next/
+apps/web/.env.local
+
